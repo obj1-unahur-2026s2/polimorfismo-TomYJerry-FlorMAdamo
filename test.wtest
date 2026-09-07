@@ -1,8 +1,11 @@
+/*import SEMANA 3.polimorfismo-TomYJerry-FlorMAdamo.tomYJerry.jerry
+import SEMANA 3.polimorfismo-TomYJerry-FlorMAdamo.tomYJerry.*
+import SEMANA 4.polimorfismo-competenciaFarmearAura-FlorMAdamo-main.participantes.* */
 import tomYJerry.*
 
 describe "test Tom y Jerry"
 {
-    test "Validacion velocidad maxima de Tom"{
+    test "1.Validacion velocidad maxima de Tom"{
         assert.equals(10,tom.velocidadMaxima())
     }
 
@@ -11,14 +14,52 @@ describe "test Tom y Jerry"
         
     }
 
-}
-test "Si Tom Come a Jerry, la vel max pasa a 15.2" {
+
+test "2.Si Tom Come a Jerry, la vel max pasa a 15.2" {
     tom.comer(jerry)
-    assert.equals(15.2,tom.velocidadMaxima)
+    assert.equals(15.2,tom.velocidadMaxima())
+    assert.equals(102,tom.energia())
 }
 
-test " si tom corre 24 m, su vel max pasa a ser 14" {
-  tom.comer(jerry)
-  tom.correr(24)
-  assert.equals(14,tom.velocidadMaxima())
+
+test " 3.si tom corre 24 m, su vel max pasa a ser 14" {
+    tom.comer(jerry)
+    tom.correr(24)
+    assert.equals(14,tom.velocidadMaxima())
+    assert.equals(90,tom.energia())
+}
+
+
+test "4.Si come a Nibbles, pasa a tener de velocidad máxima 18.7 (su energía es 137)" //en la sugerencia de resolucion propones tom.comer(jerry), tom.correr(24) porque deberia ponerlo si el enucnado no lo menciona?
+{   tom.comer(jerry)
+    tom.correr(24)
+    tom.comer(nibbles)
+    assert.equals(18.7,tom.velocidadMaxima())
+    assert.equals(137,tom.energia())
+}
+
+test "5.Jerry cumple años y  Tom lo vuelve a comer, pasaría a tener 25.9 (su energia es 209) "
+{   tom.comer(jerry)
+    tom.correr(24)
+    tom.comer(nibbles)
+    jerry.cumplirAnios()
+    
+    tom.comer(jerry)
+    assert.equals(25.9,tom.velocidadMaxima()) //para mi 52.9 es peso. si no asi xq no lo es?
+    assert.equals(209,tom.energia())
+}
+
+
+test "6. si corre 38 m, velocidad  pasa a 24 , energia 190"{
+    tom.comer(jerry)
+    tom.correr(24)
+    jerry.cumplirAnios()
+    tom.comer(jerry)
+    tom.comer(nibbles)
+    
+   tom.correr(38)
+   assert.equals(24,tom.velocidadMaxima())
+   assert.equals(190,tom.energia())
+}
+
 }

@@ -2,13 +2,17 @@ object tom {
   
   var energia = 50 
 
+  method energia(){
+      return energia
+  }
+
   method comer(raton){
       energia = energia + 12 + raton.peso()
   }
 
   method correr(metros){
       energia = energia - metros / 2
-      /energia -= metros / 2
+      //energia -= metros / 2
   }
    method estaFeliz(){
         return energia > 50 
@@ -16,7 +20,7 @@ object tom {
 
    //method estaFeliz () = energia > 50
   method velocidadMaxima(){
-        return 5 + self.energia / 10
+        return 5 + energia / 10 // borro el self para que me tome el test y me de 10 en vez de 5.0
   }
 
 }
