@@ -10,10 +10,10 @@ object tom {
       energia = energia + 12 + raton.peso()
   }
 
-  method correr(metros){
+ /* method correr(metros){
       energia = energia - metros / 2
       //energia -= metros / 2
-  }
+  }*/
    method estaFeliz(){
         return energia > 50 
    }
@@ -22,6 +22,23 @@ object tom {
   method velocidadMaxima(){
         return 5 + energia / 10 // borro el self para que me tome el test y me de 10 en vez de 5.0
   }
+    method energiaParaCorrer(distancia){return distancia / 2}
+    
+    method correr(metros){energia = energia - self.energiaParaCorrer(metros)} // aca es metros porque el argumento es metros, no distancia.
+//A: method correr(metros){energia = energia.energiaParaCorrer(metros)} // aca es metros porque el argumento es metros, no distancia.
+     
+     method puedeCazar(distancia){return self.energiaParaCorrer(distancia) < energia}
+     
+     
+    method cazar(raton,distancia)
+    {
+        if (self.puedeCazar(distancia)){
+            self.correr(distancia)
+            self.comer(raton)
+            
+        }
+     } 
+    
 
 }
     
@@ -46,6 +63,8 @@ object nibbles {
     }
     
 }
+
+
 
 object perez {
 
