@@ -63,3 +63,55 @@ test "6. si corre 38 m, velocidad  pasa a 24 , energia 190"{
 }
 
 }
+
+//test 2
+
+test "7. Tom puede cazar si la distancia le consume menos energia de la que tiene "{
+    assert.that (tom.puedeCazar(20))
+}
+
+test "8. Tom  no puede cazar si la distancia le consume mas energia de la que tiene "{
+    assert.notThat (tom.puedeCazar(120))
+}
+
+test "9. Tom caza a Jerry si puede cazarlo, y su energia disminuye en la cantidad que le consume la distancia"{
+    tom.cazar(jerry,20)
+    assert.equals(40,tom.energia())
+}
+test "10. Tom no caza a Jerry si no puede cazarlo, y su energia no disminuye"{
+    tom.cazar(jerry,120)
+    assert.equals(50,tom.energia())
+}
+
+test "11. Tom no puede cazar a Nibbles si la distancia le consume más energía de la que tiene"{
+    assert.notThat (tom.puedeCazar(120))
+}
+
+test "12. Tom caza a Nibbles si puede cazarlo, y su energia disminuye en la cantidad que le consume la distancia"{
+    tom.cazar(nibbles,20)
+    assert.equals(40,tom.energia())
+}
+
+test "13. Tom no caza a Nibbles si no puede cazarlo, y su energia no disminuye"{
+    tom.cazar(nibbles,120)
+    assert.equals(50,tom.energia())
+}
+test "14. Tom caza a Jerry y a Nibbles si puede cazarlo, y su energia disminuye en la cantidad que le consume la distancia"{
+    tom.cazar(jerry,20)
+    tom.cazar(nibbles,20)
+    assert.equals(30,tom.energia())
+}
+
+test "15. Tom no caza a Jerry ni a Nibbles si no puede cazarlo, y su energia no disminuye"{
+    tom.cazar(jerry,120)
+    tom.cazar(nibbles,120)
+    assert.equals(50,tom.energia())
+}
+
+//PART4E 3
+
+test "Tom come al raton perez"
+{
+    tom.comer(perez)
+    assert.equals(142,tom.energia())
+}

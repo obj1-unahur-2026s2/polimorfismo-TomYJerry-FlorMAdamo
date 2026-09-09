@@ -22,6 +22,8 @@ object tom {
   method velocidadMaxima(){
         return 5 + energia / 10 // borro el self para que me tome el test y me de 10 en vez de 5.0
   }
+
+  //PARTE 2 
     method energiaParaCorrer(distancia){return distancia / 2}
     
     method correr(metros){energia = energia - self.energiaParaCorrer(metros)} // aca es metros porque el argumento es metros, no distancia.
@@ -64,8 +66,16 @@ object nibbles {
     
 }
 
-
-
 object perez {
+    var peso = 80
+    var edad = 9
+
+    method peso() {
+        return peso
+    }
+
+    method edad() {
+        return edad
+    }
 
 }
